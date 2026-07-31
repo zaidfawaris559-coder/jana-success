@@ -1,0 +1,674 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+    background: #050816;
+    color: white;
+    overflow-x: hidden;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 20%, #ffffff55 1px, transparent 2px),
+    radial-gradient(circle at 80% 40%, #ffffff44 1px, transparent 2px),
+    radial-gradient(circle at 50% 80%, #ffffff33 1px, transparent 2px);
+    background-size: 180px 180px;
+    animation: starsMove 20s linear infinite;
+    z-index: -2;
+}
+
+@keyframes starsMove {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-200px);
+    }
+
+}
+
+
+.overlay {
+
+    position: fixed;
+    inset: 0;
+    background:
+    linear-gradient(
+    135deg,
+    rgba(255,215,0,0.15),
+    rgba(138,43,226,0.25)
+    );
+
+    z-index: -1;
+
+}
+
+
+.hero {
+
+    min-height: 100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+
+}
+
+
+.glass {
+
+    width:90%;
+    max-width:600px;
+    padding:50px 30px;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border-radius:30px;
+
+    border:
+    1px solid rgba(255,255,255,0.2);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+    0 0 50px #ffd70055;
+
+}
+
+
+.hero h3 {
+
+    color:#ffd700;
+    font-size:30px;
+
+}
+
+
+.hero h1 {
+
+    font-size:60px;
+    margin:20px 0;
+
+}
+
+
+.hero h2 {
+
+    color:#ff69b4;
+    font-size:45px;
+
+}
+
+
+.score {
+
+    margin:40px 0;
+
+}
+
+
+.score span {
+
+    font-size:22px;
+
+}
+
+
+.score h1 {
+
+    color:#ffd700;
+    font-size:70px;
+
+}
+
+
+.score p {
+
+    font-size:22px;
+
+}
+
+
+button {
+
+    border:none;
+    padding:18px 40px;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+    45deg,
+    #ffd700,
+    #ff69b4
+    );
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 30px #ffd700;
+
+    transition:.3s;
+
+}
+
+
+button:hover {
+
+    transform:scale(1.1);
+
+}
+
+
+section {
+
+    padding:80px 20px;
+    text-align:center;
+
+}
+
+
+.message p,
+.family p,
+.philosophy p {
+
+    max-width:900px;
+    margin:30px auto;
+
+    font-size:25px;
+    line-height:2;
+
+}
+
+
+.quote {
+
+    background:
+    linear-gradient(
+    90deg,
+    #8a2be2,
+    #ff69b4
+    );
+
+}
+
+
+.quote h1 {
+
+    font-size:45px;
+
+}
+
+
+.certificate .glass {
+
+    margin:auto;
+
+}
+
+
+.philosophy h2 {
+
+    color:#ffd700;
+    margin-top:40px;
+
+}
+
+
+@media(max-width:600px){
+
+.hero h1 {
+
+font-size:40px;
+
+}
+
+.hero h2 {
+
+font-size:35px;
+
+}
+
+.score h1 {
+
+font-size:50px;
+
+}
+
+.message p,
+.family p,
+.philosophy p {
+
+font-size:20px;
+
+}
+
+}#floating-elements{
+
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:5;
+
+}
+
+
+.floating-item{
+
+    position:absolute;
+    bottom:-50px;
+
+    animation:
+    floatUp linear forwards;
+
+    filter:
+    drop-shadow(0 0 10px gold);
+
+}
+
+
+@keyframes floatUp{
+
+    from{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:1;
+
+    }
+
+
+    to{
+
+        transform:
+        translateY(-120vh)
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}/* خلفية مجرة متحركة */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: -50%;
+
+    background:
+    radial-gradient(circle at 30% 40%, #8a2be255, transparent 30%),
+    radial-gradient(circle at 70% 60%, #00e5ff44, transparent 35%),
+    radial-gradient(circle at 50% 20%, #ffd70033, transparent 25%);
+
+    filter: blur(80px);
+
+    animation: galaxyMove 15s infinite alternate;
+
+    z-index: -3;
+
+}
+
+
+@keyframes galaxyMove {
+
+    0% {
+
+        transform: translate(-5%, -5%) rotate(0deg);
+
+    }
+
+
+    100% {
+
+        transform: translate(5%, 5%) rotate(20deg);
+
+    }
+
+}#mouse-glow {
+
+    position: fixed;
+
+    width: 250px;
+    height: 250px;
+
+    background:
+    radial-gradient(
+    circle,
+    rgba(255,215,0,0.25),
+    transparent 70%
+    );
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    transform: translate(-50%,-50%);
+
+    z-index: 10;
+
+    transition: .15s;
+
+}/* شهادة النجاح الذهبية 🏆 */
+
+.certificate .glass {
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,215,0,0.18),
+    rgba(255,255,255,0.08)
+    );
+
+    border:2px solid #ffd700;
+
+    box-shadow:
+    0 0 40px #ffd70088,
+    inset 0 0 30px #ffd70033;
+
+}
+
+
+.certificate h1 {
+
+    color:#ffd700;
+
+    font-size:50px;
+
+}
+
+
+.certificate h2 {
+
+    color:#ff69b4;
+
+    font-size:45px;
+
+    margin:20px;
+
+}
+
+
+.certificate p {
+
+    font-size:25px;
+
+    line-height:2;
+
+}/* ختم شهادة جنى الذهبي */
+
+.seal {
+
+    width:170px;
+    height:170px;
+
+    margin:30px auto;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle, #ffe680, #c58b00);
+
+    color:white;
+
+    font-size:22px;
+    font-weight:bold;
+
+    border:8px double white;
+
+    box-shadow:
+    0 0 40px gold;
+
+    animation: sealPulse 2s infinite;
+
+}
+
+
+@keyframes sealPulse {
+
+    0%,100% {
+        transform:scale(1);
+    }
+
+    50% {
+        transform:scale(1.08);
+    }
+
+}
+
+
+/* لمعان يمر على الشهادة */
+
+.certificate .glass {
+
+    position:relative;
+    overflow:hidden;
+
+}
+
+
+.certificate .glass::after {
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-120%;
+
+    width:50%;
+    height:100%;
+
+    background:
+    linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.6),
+    transparent
+    );
+
+
+    animation: shine 4s infinite;
+
+}
+
+
+@keyframes shine {
+
+    0% {
+        left:-120%;
+    }
+
+    50%,100% {
+        left:150%;
+    }
+
+}/* شاشة البداية */
+
+#intro {
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    135deg,
+    #050816,
+    #8a2be2
+    );
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    z-index:999;
+
+}
+
+
+#intro h1 {
+
+    color:#ffd700;
+
+    font-size:50px;
+
+}
+
+
+#intro h2 {
+
+    color:white;
+
+    font-size:45px;
+
+    margin:20px;
+
+}
+
+
+#intro p {
+
+    font-size:35px;
+
+    color:#ff69b4;
+
+}
+
+
+#enter {
+
+    margin-top:30px;
+
+}/* ضبط الرسالة العربية */
+
+.philosophy {
+
+    direction: rtl;
+    text-align: center;
+
+}
+
+
+.philosophy p {
+
+    direction: rtl;
+    text-align: center;
+
+}.philosophy .glass {
+
+    direction: rtl;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+
+.philosophy h1,
+.philosophy h2,
+.philosophy p {
+
+    direction: rtl;
+    text-align: center;
+
+}/* تحسين عرض الموقع على الجوال 📱 */
+
+@media (max-width: 600px) {
+
+
+    h1 {
+
+        font-size: 32px !important;
+
+    }
+
+
+    h2 {
+
+        font-size: 26px !important;
+
+    }
+
+
+    p {
+
+        font-size: 18px !important;
+
+        line-height: 1.8;
+
+    }
+
+
+    .glass {
+
+        width: 90% !important;
+
+        padding: 20px !important;
+
+    }
+
+
+    #intro h1 {
+
+        font-size: 35px !important;
+
+    }
+
+
+    #intro h2 {
+
+        font-size: 32px !important;
+
+    }
+
+
+    button {
+
+        font-size: 18px;
+
+        padding: 12px 25px;
+
+    }
+
+
+    .seal {
+
+        width:130px;
+
+        height:130px;
+
+        font-size:18px;
+
+    }
+
+}
